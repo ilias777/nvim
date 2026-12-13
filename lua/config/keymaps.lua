@@ -68,16 +68,15 @@ vim.keymap.set('v', '<c-k>', ":m '<-2<CR>gv=gv", { silent = true, desc = 'Move l
 vim.keymap.set('v', '<c-j>', ":m '>+1<CR>gv=gv", { silent = true, desc = 'Move line down visual' })
 
 -- Indent lines in visual selection
-vim.keymap.set('v', '<', '<gv')
-vim.keymap.set('v', '>', '>gv')
+vim.keymap.set('x', '<', '<gv')
+vim.keymap.set('x', '>', '>gv')
 
 -- Paste
-vim.keymap.set('v', 'p', '"_dP')
 vim.keymap.set('x', 'p', 'P')
 vim.keymap.set('n', 'dD', '"_dd')
 
 -- Not yanking with 'c' and 'x'
-vim.keymap.set({ 'n', 'v' }, 'c', '"_c')
+vim.keymap.set({ 'n', 'x' }, 'c', '"_c')
 vim.keymap.set('n', 'C', '"_C')
 -- vim.keymap.set('n', 'x', '"_x')
 
