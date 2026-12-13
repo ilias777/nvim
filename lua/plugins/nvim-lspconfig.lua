@@ -1,7 +1,7 @@
 return {
     'neovim/nvim-lspconfig',
     event = { 'BufReadPre', 'BufReadPost', 'BufNewFile' },
-    depedencies = {
+    dependencies = {
         { 'mason-org/mason.nvim' },
         { 'mason-org/mason-lspconfig.nvim' },
         { 'saghen/blink.cmp' },
