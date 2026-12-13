@@ -97,9 +97,6 @@ vim.opt.diffopt = { 'internal', 'filler', 'closeoff', 'linematch:40' }
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
--- Python
-vim.g.python3_host_prog = '/Library/Frameworks/Python.framework/Versions/3.11/bin/python3'
-
 -- Markdown
 vim.g.markdown_fenced_languages = { 'html', 'python', 'lua', 'js=javascript' }
 
