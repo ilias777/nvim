@@ -43,7 +43,7 @@ function M.toggle_theme()
 end
 
 function M.watch_macos_appearance()
-    local uv = vim.loop
+    local uv = vim.uv
     local config_path = os.getenv('HOME') .. '/Library/Preferences/.GlobalPreferences.plist'
 
     local watcher = uv.new_fs_event()
