@@ -196,27 +196,39 @@ return {
         }
 
         -- ─[ MASON ]────────────────────────────────────────────────
-        local function lualine_mason_updates()
-            local registry = require('mason-registry')
-            local installed_packages = registry.get_installed_package_names()
-            local packages_outdated = 0
+        -- Cached count of outdated packages, so the statusline doesn't
+        -- iterate over all Mason packages on every redraw
+        local mason_outdated = 0
 
-            for _, pkg_name in ipairs(installed_packages) do
-                local pkg = registry.get_package(pkg_name)
-                if pkg then
-                    local ok_installed, installed_version = pcall(pkg.get_installed_version, pkg)
-                    local ok_latest, latest_version = pcall(pkg.get_latest_version, pkg)
-                    if ok_installed and ok_latest and installed_version ~= latest_version then
-                        packages_outdated = packages_outdated + 1
-                    end
+        local function count_mason_outdated()
+            local registry = require('mason-registry')
+            local count = 0
+            for _, pkg in ipairs(registry.get_installed_packages()) do
+                local ok_installed, installed_version = pcall(pkg.get_installed_version, pkg)
+                local ok_latest, latest_version = pcall(pkg.get_latest_version, pkg)
+                if ok_installed and ok_latest and installed_version ~= latest_version then
+                    count = count + 1
                 end
             end
-
-            return packages_outdated > 0 and tostring(packages_outdated) or ''
+            mason_outdated = count
+            require('lualine').refresh()
         end
 
+        -- Count once after the registry is refreshed, and again after installs/uninstalls
+        vim.schedule(function()
+            local registry = require('mason-registry')
+            registry.refresh(vim.schedule_wrap(count_mason_outdated))
+            registry:on('package:install:success', vim.schedule_wrap(count_mason_outdated))
+            registry:on('package:uninstall:success', vim.schedule_wrap(count_mason_outdated))
+        end)
+
         local mason_updates = {
-            lualine_mason_updates,
+            function()
+                return tostring(mason_outdated)
+            end,
+            cond = function()
+                return mason_outdated > 0
+            end,
             icon = ' ',
             on_click = function()
                 vim.cmd('Mason')
