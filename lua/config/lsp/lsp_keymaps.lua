@@ -9,22 +9,6 @@ function M.set()
         desc = 'Hover',
     })
     keymap.set({
-        mode = { 'n', 'v' },
-        key = 'gra',
-        cmd = vim.lsp.buf.code_action,
-        desc = 'LSP Code Action',
-    })
-    keymap.set({
-        key = 'grn',
-        cmd = vim.lsp.buf.rename,
-        desc = 'LSP Rename',
-    })
-    keymap.set({
-        key = 'grr',
-        cmd = vim.lsp.buf.references,
-        desc = 'LSP References',
-    })
-    keymap.set({
         key = 'grd',
         cmd = vim.lsp.buf.definition,
         desc = 'LSP Go to Definition',
@@ -33,11 +17,6 @@ function M.set()
         key = 'grD',
         cmd = vim.lsp.buf.declaration,
         desc = 'LSP Go to Declaration',
-    })
-    keymap.set({
-        key = 'gri',
-        cmd = vim.lsp.buf.implementation,
-        desc = 'LSP Go to Implementation',
     })
     keymap.set({
         key = 'grf',
@@ -55,11 +34,6 @@ function M.set()
         key = 'grs',
         cmd = vim.lsp.buf.document_symbol,
         desc = 'LSP Document Symbols',
-    })
-    keymap.set({
-        key = 'grt',
-        cmd = vim.lsp.buf.type_definition,
-        desc = 'LSP Type Definition',
     })
     keymap.set({
         key = 'grwa',

@@ -10,6 +10,12 @@ return {
                 mode = { 'n', 'v' },
                 { 'gr', group = '+LSP Functions' },
                 { 'grw', group = '+LSP Workspace Folders' },
+                -- Descriptions for Neovim's built-in LSP mappings
+                { 'gra', desc = 'LSP Code Action', mode = { 'n', 'x' } },
+                { 'grn', desc = 'LSP Rename', mode = 'n' },
+                { 'grr', desc = 'LSP References', mode = 'n' },
+                { 'gri', desc = 'LSP Go to Implementation', mode = 'n' },
+                { 'grt', desc = 'LSP Type Definition', mode = 'n' },
                 { '<leader>c', group = '+Comment-Box / Context Treesitter' }, -- Comment Box
                 { '<leader>d', group = '+Diffview / Debug' }, -- Diffview & nvim-dap
                 { '<leader>ds', group = '+Dap Step' }, -- nvim-dap step
