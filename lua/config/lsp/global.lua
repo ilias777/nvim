@@ -20,10 +20,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
         diagnostic_config.set()
 
         -- ── INLAY HINTS ───────────────────────────────────────────
-        if client and client.server_capabilities.inlayHintProvider then
-            vim.lsp.inlay_hint.enable(true)
-        else
-            vim.lsp.inlay_hint.enable(false)
+        if client and client:supports_method('textDocument/inlayHint') then
+            vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
         end
 
         -- ── TOGGLE INLAY HINTS ────────────────────────────────────
