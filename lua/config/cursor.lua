@@ -48,3 +48,13 @@ vim.api.nvim_create_autocmd({ 'InsertLeave', 'WinEnter' }, {
         vim.cmd('highlight CursorLine guibg=' .. get_color().mantle)
     end,
 })
+
+-- Re-apply after a theme change, since the colorscheme resets Cursor/CursorLine
+vim.api.nvim_create_autocmd('ColorScheme', {
+    group = vim.api.nvim_create_augroup('CursorThemeReload', { clear = true }),
+    callback = function()
+        local color = get_color()
+        vim.cmd('highlight Cursor guibg=' .. color.text)
+        vim.cmd('highlight CursorLine guibg=' .. color.mantle)
+    end,
+})
