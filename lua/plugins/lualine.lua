@@ -341,7 +341,6 @@ return {
                         'neo-tree',
                         'Outline',
                         'qf',
-                        'SymbolsSidebar',
                         'trouble',
                     },
                     always_divide_middle = true,
