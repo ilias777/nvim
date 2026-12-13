@@ -2,6 +2,7 @@
 -- │                 HIGHLIGHT SELECTET TEXT                 │
 -- ╰─────────────────────────────────────────────────────────╯
 vim.api.nvim_create_autocmd('TextYankPost', {
+    group = vim.api.nvim_create_augroup('HighlightYank', { clear = true }),
     callback = function()
         vim.hl.hl_op({
             higroup = 'IncSearch',
@@ -65,6 +66,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 -- │                QUIT SOME WINDOWS WITH Q                 │
 -- ╰─────────────────────────────────────────────────────────╯
 vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('QuitWithQ', { clear = true }),
     pattern = { 'help', 'qf', 'man', 'oil', 'aerial-nav', 'query', 'checkhealth' },
     callback = function()
         vim.keymap.set('n', 'q', '<cmd>bd<cr>', { silent = true, buffer = true })
@@ -75,6 +77,7 @@ vim.api.nvim_create_autocmd('FileType', {
 -- │                  QUIT DIFFVIEW WITH Q                   │
 -- ╰─────────────────────────────────────────────────────────╯
 vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('DiffviewQuit', { clear = true }),
     pattern = { 'DiffViewFiles' },
     callback = function()
         vim.keymap.set('n', 'q', '<cmd>tabc<cr>', { silent = true, buffer = true })
@@ -85,6 +88,7 @@ vim.api.nvim_create_autocmd('FileType', {
 -- │                 OPEN HELP IN A NEW TAB                  │
 -- ╰─────────────────────────────────────────────────────────╯
 vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('HelpInTab', { clear = true }),
     pattern = 'help',
     command = ':wincmd T',
 })
@@ -106,6 +110,7 @@ vim.api.nvim_create_autocmd({ 'BufEnter' }, {
 -- │       JUMP TO LAST EDIT POSITION ON OPENING FILE        │
 -- ╰─────────────────────────────────────────────────────────╯
 vim.api.nvim_create_autocmd('BufReadPost', {
+    group = vim.api.nvim_create_augroup('LastEditPosition', { clear = true }),
     desc = 'Open file at the last position it was edited earlier',
     pattern = '*',
     command = 'silent! normal! g`"zv',
@@ -175,6 +180,7 @@ vim.api.nvim_create_autocmd('FileType', {
 -- │           CLOSE QUICKFIX WINDOW AFTER SELECT            │
 -- ╰─────────────────────────────────────────────────────────╯
 vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('QuickfixClose', { clear = true }),
     pattern = 'qf',
     callback = function()
         vim.keymap.set('n', '<CR>', '<CR>:cclose<CR>', { buffer = true, silent = true })
@@ -185,6 +191,7 @@ vim.api.nvim_create_autocmd('FileType', {
 -- │    KEEP OFFSET IN THE END OF THE FILE IN INSERT MODE    │
 -- ╰─────────────────────────────────────────────────────────╯
 vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI', 'BufEnter' }, {
+    group = vim.api.nvim_create_augroup('ScrollOffEOF', { clear = true }),
     callback = function()
         local win_h = vim.api.nvim_win_get_height(0)
         local off = math.min(vim.o.scrolloff, math.floor(win_h / 2))
