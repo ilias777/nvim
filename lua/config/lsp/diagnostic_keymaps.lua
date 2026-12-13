@@ -9,20 +9,6 @@ function M.set()
         desc = 'Open Diagnostic Window',
     })
     keymap.set({
-        key = '<space><left>',
-        cmd = function()
-            vim.diagnostic.jump({ count = -vim.v.count1 })
-        end,
-        desc = 'Previous Diagnostic',
-    })
-    keymap.set({
-        key = '<space><right>',
-        cmd = function()
-            vim.diagnostic.jump({ count = vim.v.count1 })
-        end,
-        desc = 'Next Diagnostic',
-    })
-    keymap.set({
         key = '<space>q',
         cmd = vim.diagnostic.setloclist,
         desc = 'Send Diagnostic to Locallist',
