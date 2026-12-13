@@ -80,20 +80,25 @@ return {
             end,
             desc = 'Toggle Flash Search',
         },
-        vim.keymap.set('n', '<leader>s', function()
-            require('flash').jump({
-                pattern = '.',
-                label = { min_pattern_length = 2 },
-                search = {
-                    mode = function(pattern)
-                        if pattern:sub(1, 1) == '.' then
-                            pattern = pattern:sub(2)
-                        end
-                        return ([[\<%s\w*\>]]):format(pattern), ([[\<%s]]):format(pattern)
-                    end,
-                },
-                jump = { pos = 'range' },
-            })
-        end, { desc = 'Flash: jump to word' }),
+        {
+            '<leader>s',
+            mode = 'n',
+            function()
+                require('flash').jump({
+                    pattern = '.',
+                    label = { min_pattern_length = 2 },
+                    search = {
+                        mode = function(pattern)
+                            if pattern:sub(1, 1) == '.' then
+                                pattern = pattern:sub(2)
+                            end
+                            return ([[\<%s\w*\>]]):format(pattern), ([[\<%s]]):format(pattern)
+                        end,
+                    },
+                    jump = { pos = 'range' },
+                })
+            end,
+            desc = 'Flash: jump to word',
+        },
     },
 }
