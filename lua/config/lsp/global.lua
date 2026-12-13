@@ -34,7 +34,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
         -- ── NVIM-NAVIC ────────────────────────────────────────────
         local navic = require('nvim-navic')
         if client and client.server_capabilities.documentSymbolProvider then
-            vim.o.winbar = "%{%v:lua.require'nvim-navic'.get_location()%}"
+            vim.wo.winbar = "%{%v:lua.require'nvim-navic'.get_location()%}"
             navic.attach(client, ev.buf)
         end
     end,
