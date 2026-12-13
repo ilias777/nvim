@@ -92,10 +92,13 @@ vim.api.nvim_create_autocmd('FileType', {
 -- ╭─────────────────────────────────────────────────────────╮
 -- │                      FORMATOPTIONS                      │
 -- ╰─────────────────────────────────────────────────────────╯
+-- BufEnter instead of FileType: ftplugins set formatoptions on FileType after
+-- this autocmd would run, so they would override it
 vim.api.nvim_create_autocmd({ 'BufEnter' }, {
+    group = vim.api.nvim_create_augroup('FormatOptions', { clear = true }),
     callback = function()
-        vim.opt.formatoptions:remove({ 'o', 'r', 'c' })
-        vim.opt.formatoptions:append({ 't' })
+        vim.opt_local.formatoptions:remove({ 'o', 'r', 'c' })
+        vim.opt_local.formatoptions:append({ 't' })
     end,
 })
 
