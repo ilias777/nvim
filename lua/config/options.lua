@@ -16,6 +16,7 @@ vim.opt.expandtab = true
 -- vim.opt.background = 'dark'
 vim.opt.number = true
 vim.opt.relativenumber = true
+vim.o.winborder = 'single'
 vim.opt.showcmd = true
 vim.o.cmdheight = 0
 vim.opt.signcolumn = 'yes'

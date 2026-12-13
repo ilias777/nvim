@@ -10,7 +10,6 @@ function M.set()
                 vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
             end,
         },
-        float = { border = 'single' },
         signs = {
             text = {
                 [vim.diagnostic.severity.ERROR] = ' ',

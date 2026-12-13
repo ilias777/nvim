@@ -5,9 +5,7 @@ local M = {}
 function M.set()
     keymap.set({
         key = 'K',
-        cmd = function()
-            vim.lsp.buf.hover({ border = 'single' })
-        end,
+        cmd = vim.lsp.buf.hover,
         desc = 'Hover',
     })
     keymap.set({
@@ -50,9 +48,7 @@ function M.set()
     })
     keymap.set({
         key = 'grk',
-        cmd = function()
-            vim.lsp.buf.signature_help({ border = 'single' })
-        end,
+        cmd = vim.lsp.buf.signature_help,
         desc = 'LSP Singature Help',
     })
     keymap.set({
