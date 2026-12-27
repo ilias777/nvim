@@ -1,6 +1,15 @@
 return {
     'stevearc/conform.nvim',
     event = { 'BufReadPre', 'BufNewFile' },
+    keys = {
+        {
+            'grf',
+            function()
+                require('conform').format({ async = true, lsp_format = 'fallback' })
+            end,
+            desc = 'Format Buffer',
+        },
+    },
     opts = {
         formatters_by_ft = {
             css = { 'prettier' },

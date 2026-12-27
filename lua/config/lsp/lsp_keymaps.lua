@@ -19,13 +19,6 @@ function M.set()
         desc = 'LSP Go to Declaration',
     })
     keymap.set({
-        key = 'grf',
-        cmd = function()
-            vim.lsp.buf.format({ async = true })
-        end,
-        desc = 'LSP Formatting',
-    })
-    keymap.set({
         key = 'grk',
         cmd = vim.lsp.buf.signature_help,
         desc = 'LSP Singature Help',
