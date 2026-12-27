@@ -77,7 +77,6 @@ return {
             { '<leader>cf', desc = 'Single Comment Frame' },
             { '<leader>cm', desc = 'Multi Comment Frame' },
         },
-        dependencies = 'nvim-treesitter',
         config = true,
     },
 }

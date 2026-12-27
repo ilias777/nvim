@@ -67,7 +67,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 -- ╰─────────────────────────────────────────────────────────╯
 vim.api.nvim_create_autocmd('FileType', {
     group = vim.api.nvim_create_augroup('QuitWithQ', { clear = true }),
-    pattern = { 'help', 'qf', 'man', 'oil', 'aerial-nav', 'query', 'checkhealth' },
+    pattern = { 'help', 'qf', 'man', 'query', 'checkhealth' },
     callback = function()
         vim.keymap.set('n', 'q', '<cmd>bd<cr>', { silent = true, buffer = true })
     end,

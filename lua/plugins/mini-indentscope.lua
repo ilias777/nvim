@@ -23,8 +23,6 @@ return {
                 'NeogitStatus',
                 'noice',
                 'notify',
-                'oil',
-                'oil_preview',
                 'Outline',
                 'toggleterm',
                 'Trouble',
