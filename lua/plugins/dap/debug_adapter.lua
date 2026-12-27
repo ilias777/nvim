@@ -27,8 +27,7 @@ dap.adapters.python = function(cb, config)
     else
         cb({
             type = 'executable',
-            command = '/Users/ilias/.virtualenvs/debugpy/bin/python3',
-            args = { '-m', 'debugpy.adapter' },
+            command = vim.fn.stdpath('data') .. '/mason/bin/debugpy-adapter',
             options = {
                 source_filetype = 'python',
             },
@@ -46,17 +45,16 @@ dap.configurations.python = {
 
         program = '${file}', -- This configuration will launch the current file if used.
         pythonPath = function()
-            -- debugpy supports launching an application with a different interpreter then the one used to launch debugpy itself.
-            -- The code below looks for a `venv` or `.venv` folder in the current directly and uses the python within.
-            -- You could adapt this - to for example use the `VIRTUAL_ENV` environment variable.
+            -- Run the program with the interpreter of the project, not with the one of debugpy:
+            -- the active virtual environment, then `.venv` or `venv` in the current directory
             local cwd = vim.fn.getcwd()
-            if vim.fn.executable(cwd .. '/Users/ilias/.virtualenvs/debugpy/bin/python3') == 1 then
-                return cwd .. '/Users/ilias/.virtualenvs/debugpy/bin/python3'
-            elseif vim.fn.executable(cwd .. '/Users/ilias/.virtualenvs/debugpy/bin/python3') == 1 then
-                return cwd .. '/Users/ilias/.virtualenvs/debugpy/bin/python3'
-            else
-                return '/Users/ilias/.virtualenvs/debugpy/bin/python3'
+            for _, venv in ipairs({ vim.env.VIRTUAL_ENV or '', cwd .. '/.venv', cwd .. '/venv' }) do
+                local python = venv .. '/bin/python'
+                if venv ~= '' and vim.fn.executable(python) == 1 then
+                    return python
+                end
             end
+            return vim.fn.exepath('python3')
         end,
     },
 }
