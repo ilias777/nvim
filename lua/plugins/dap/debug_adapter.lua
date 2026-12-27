@@ -65,7 +65,9 @@ dap.configurations.python = {
 --  ╰──────────────────────────────────────────────────────────╯
 dap.adapters.lldb = {
     type = 'executable',
-    command = '/opt/homebrew/opt/llvm/bin/lldb-vscode', -- adjust as needed, must be absolute path
+    -- lldb-dap comes with the Xcode Command Line Tools, xcrun finds its path
+    command = 'xcrun',
+    args = { 'lldb-dap' },
     name = 'lldb',
 }
 dap.configurations.rust = {
