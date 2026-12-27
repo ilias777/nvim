@@ -5,6 +5,8 @@ return {
         local lint = require('lint')
         lint.linters_by_ft = {
             javascript = { 'eslint' },
+            typescript = { 'eslint' },
+            typescriptreact = { 'eslint' },
             json = { 'jsonlint' },
             vue = { 'eslint' },
             yaml = { 'yamllint' },

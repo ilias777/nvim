@@ -6,6 +6,8 @@ return {
             css = { 'prettier' },
             html = { 'prettier' },
             javascript = { 'prettier' },
+            typescript = { 'prettier' },
+            typescriptreact = { 'prettier' },
             json = { 'prettier' },
             tex = { 'latexindent' },
             lua = { 'stylua' },
