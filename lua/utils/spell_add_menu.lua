@@ -21,11 +21,17 @@ local function read_words(path)
 end
 
 local function write_words(path, words)
-    local f = io.open(path, 'w')
+    local f, err = io.open(path, 'w')
+    if not f then
+        vim.notify('Wörter konnten nicht gespeichert werden: ' .. err, vim.log.levels.ERROR)
+        return
+    end
     for _, word in ipairs(words) do
         f:write(word .. '\n')
     end
     f:close()
+    -- Neovim checks against the compiled .add.spl, not against the word list itself
+    vim.cmd.mkspell({ path, bang = true, mods = { silent = true } })
     vim.notify(' Wörter aktualisiert: ' .. path, vim.log.levels.INFO)
 end
 
