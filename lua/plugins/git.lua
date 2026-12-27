@@ -35,7 +35,7 @@ return {
                     -- Navigation
                     map('n', '<leader>gn', function()
                         if vim.wo.diff then
-                            vim.cmd.normal({ '<leader>gn', bang = true })
+                            vim.cmd.normal({ ']c', bang = true })
                         else
                             gitsigns.nav_hunk('next')
                         end
@@ -43,7 +43,7 @@ return {
 
                     map('n', '<leader>gN', function()
                         if vim.wo.diff then
-                            vim.cmd.normal({ '<leader>gN', bang = true })
+                            vim.cmd.normal({ '[c', bang = true })
                         else
                             gitsigns.nav_hunk('prev')
                         end
