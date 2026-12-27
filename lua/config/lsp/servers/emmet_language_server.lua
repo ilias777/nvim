@@ -1,1 +1,1 @@
-vim.lsp.enable('emmet-language-server')
+vim.lsp.enable('emmet_language_server')

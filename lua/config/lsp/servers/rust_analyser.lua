@@ -1,1 +1,1 @@
-vim.lsp.enable('rust_analyser')
+vim.lsp.enable('rust_analyzer')
