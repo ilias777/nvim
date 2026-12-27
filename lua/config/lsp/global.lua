@@ -2,6 +2,10 @@ local diagnostic_config = require('config.lsp.diagnostic_config')
 local lsp_keymaps = require('config.lsp.lsp_keymaps')
 local diagnostic_keymaps = require('config.lsp.diagnostic_keymaps')
 
+-- Not in LspAttach, since linters report diagnostics without an LSP client too
+diagnostic_config.set()
+diagnostic_keymaps.set()
+
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('global.lsp', {}),
     callback = function(ev)
@@ -10,14 +14,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
         -- Get client
         local client = vim.lsp.get_client_by_id(ev.data.client_id)
 
-        -- Diagnostic Keymaps
-        diagnostic_keymaps.set()
-
         -- LSP Keymaps
         lsp_keymaps.set()
-
-        -- Diagnostic Config
-        diagnostic_config.set()
 
         -- ── INLAY HINTS ───────────────────────────────────────────
         if client and client:supports_method('textDocument/inlayHint') then
