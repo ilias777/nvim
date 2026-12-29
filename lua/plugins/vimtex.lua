@@ -1,5 +1,5 @@
 return {
-    'lervag/vimtex',
+    'NvimTeX/vimtex',
     ft = 'tex',
     init = function()
         vim.g.vimtex_view_method = 'skim'
